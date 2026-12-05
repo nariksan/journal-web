@@ -413,6 +413,56 @@
             box-shadow: 0 4px 15px rgba(237, 137, 54, 0.4);
         }
 
+        /* ===== ЧИПЫ ТИПА ПРЕДУПРЕЖДЕНИЯ ===== */
+        .warn-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .warn-chip {
+            padding: 8px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            background: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #4a5568;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .warn-chip:active { transform: scale(0.95); }
+
+        .warn-chip.active-none {
+            background: #f0fff4;
+            border-color: #48bb78;
+            color: #276749;
+        }
+
+        .warn-chip.active-warn {
+            background: #fefcbf;
+            border-color: #d69e2e;
+            color: #975a16;
+            box-shadow: 0 2px 10px rgba(214, 158, 46, 0.3);
+        }
+
+        .warn-chip.active-critical {
+            background: #fed7d7;
+            border-color: #e53e3e;
+            color: #9b2c2c;
+            box-shadow: 0 2px 10px rgba(229, 62, 62, 0.4);
+        }
+
+        .warn-chip.active-repair {
+            background: #bee3f8;
+            border-color: #3182ce;
+            color: #2c5282;
+            box-shadow: 0 2px 10px rgba(49, 130, 206, 0.3);
+        }
+
         .comment-section { margin-top: 20px; }
 
         .comment-section label {
@@ -425,6 +475,10 @@
             background: white;
             border: 2px solid #e2e8f0;
         }
+
+        .comment-section textarea.area-warn { border-color: #d69e2e; background: #fffff0; }
+        .comment-section textarea.area-critical { border-color: #e53e3e; background: #fff5f5; }
+        .comment-section textarea.area-repair { border-color: #3182ce; background: #ebf8ff; }
 
         .btn-group {
             display: flex;
@@ -524,6 +578,30 @@
         tbody tr:nth-child(even) { background: #f9fafb; }
         tbody tr:nth-child(even):hover { background: #edf2f7; }
 
+        /* Подсветка строк с критичными проблемами */
+        tbody tr.row-critical {
+            background: #fff5f5 !important;
+            border-left: 5px solid #e53e3e;
+        }
+        tbody tr.row-critical:hover { background: #fed7d7 !important; }
+
+        /* Подсветка ячеек комментария */
+        .cell-warn {
+            background: #fefcbf !important;
+            color: #975a16;
+            font-weight: 600;
+        }
+        .cell-critical {
+            background: #fed7d7 !important;
+            color: #9b2c2c;
+            font-weight: 700;
+        }
+        .cell-repair {
+            background: #bee3f8 !important;
+            color: #2c5282;
+            font-weight: 600;
+        }
+
         .status-badge {
             padding: 6px 14px;
             border-radius: 20px;
@@ -557,7 +635,6 @@
 
         .print-header { display: none; }
 
-        /* Модальное окно редактирования */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -633,6 +710,8 @@
             table { font-size: 11px; }
             th, td { padding: 8px; }
             .status-badge { border: 2px solid currentColor; box-shadow: none; }
+            .cell-warn, .cell-critical, .cell-repair { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            tbody tr.row-critical { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
 
         @media (max-width: 768px) {
@@ -658,6 +737,7 @@
             .login-icon { font-size: 3rem; }
             .login-card h1 { font-size: 1.5rem; }
             .modal { padding: 20px; }
+            .warn-chip { padding: 7px 10px; font-size: 0.8rem; }
         }
 
         @media (max-width: 360px) {
@@ -744,7 +824,14 @@
                         </div>
                     </div>
                     <div class="comment-section">
-                        <label for="comment1">💬 Комментарий по Выходу №1</label>
+                        <label>💬 Тип замечания по Выходу №1</label>
+                        <div class="warn-chips" data-warn="comment1">
+                            <button type="button" class="warn-chip active-none" data-warn-val="none">🟢 Без замечаний</button>
+                            <button type="button" class="warn-chip" data-warn-val="warn">⚠️ Предупреждение</button>
+                            <button type="button" class="warn-chip" data-warn-val="critical">🔴 Критично</button>
+                            <button type="button" class="warn-chip" data-warn-val="repair">🔧 Требует ремонта</button>
+                        </div>
+                        <label for="comment1">Комментарий</label>
                         <textarea id="comment1" placeholder="Например: Рамка 2 срабатывает с задержкой..."></textarea>
                     </div>
                 </div>
@@ -773,7 +860,14 @@
                         </div>
                     </div>
                     <div class="comment-section">
-                        <label for="comment2">💬 Комментарий по Выходу №2</label>
+                        <label>💬 Тип замечания по Выходу №2</label>
+                        <div class="warn-chips" data-warn="comment2">
+                            <button type="button" class="warn-chip active-none" data-warn-val="none">🟢 Без замечаний</button>
+                            <button type="button" class="warn-chip" data-warn-val="warn">⚠️ Предупреждение</button>
+                            <button type="button" class="warn-chip" data-warn-val="critical">🔴 Критично</button>
+                            <button type="button" class="warn-chip" data-warn-val="repair">🔧 Требует ремонта</button>
+                        </div>
+                        <label for="comment2">Комментарий</label>
                         <textarea id="comment2" placeholder="Например: Ложные срабатывания от фольги на витрине..."></textarea>
                     </div>
                 </div>
@@ -863,11 +957,23 @@
                 </select>
             </div>
             <div class="form-group">
-                <label>Комментарий Выход 1</label>
+                <label>Тип замечания Выход 1</label>
+                <div class="warn-chips" data-warn="editComment1">
+                    <button type="button" class="warn-chip" data-warn-val="none">🟢 Без замечаний</button>
+                    <button type="button" class="warn-chip" data-warn-val="warn">⚠️ Предупреждение</button>
+                    <button type="button" class="warn-chip" data-warn-val="critical">🔴 Критично</button>
+                    <button type="button" class="warn-chip" data-warn-val="repair">🔧 Требует ремонта</button>
+                </div>
                 <textarea id="editComment1" style="padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; min-height: 60px;"></textarea>
             </div>
             <div class="form-group">
-                <label>Комментарий Выход 2</label>
+                <label>Тип замечания Выход 2</label>
+                <div class="warn-chips" data-warn="editComment2">
+                    <button type="button" class="warn-chip" data-warn-val="none">🟢 Без замечаний</button>
+                    <button type="button" class="warn-chip" data-warn-val="warn">⚠️ Предупреждение</button>
+                    <button type="button" class="warn-chip" data-warn-val="critical">🔴 Критично</button>
+                    <button type="button" class="warn-chip" data-warn-val="repair">🔧 Требует ремонта</button>
+                </div>
                 <textarea id="editComment2" style="padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; min-height: 60px;"></textarea>
             </div>
             <div class="modal-buttons">
@@ -925,7 +1031,6 @@
 
     let currentRole = 'user';
 
-    // Переключение роли
     document.querySelectorAll('.role-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
@@ -936,51 +1041,58 @@
         });
     });
 
-    // Восстановление сессии
     if (sessionStorage.getItem('isLoggedIn') === 'true') {
         currentRole = sessionStorage.getItem('userRole') || 'user';
         showMainInterface();
     }
 
-    // Инициализация паролей в базе
     async function initPasswords() {
         try {
-            const authDoc = await db.collection('settings').doc('auth').get();
+            const authRef = db.collection('settings').doc('auth');
+            const authDoc = await authRef.get();
             if (!authDoc.exists) {
-                await db.collection('settings').doc('auth').set({
+                await authRef.set({
                     adminPassword: '65',
                     userPassword: '001',
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                console.log('✅ Пароли созданы: админ=65, пользователь=001');
+                console.log('✅ Пароли созданы');
+                return;
+            }
+            const data = authDoc.data();
+            const updates = {};
+            if (data.adminPassword === undefined) updates.adminPassword = '65';
+            if (data.userPassword === undefined) updates.userPassword = '001';
+            if (typeof data.adminPassword === 'number') updates.adminPassword = String(data.adminPassword);
+            if (typeof data.userPassword === 'number') updates.userPassword = String(data.userPassword).padStart(3, '0');
+            if (Object.keys(updates).length > 0) {
+                await authRef.update(updates);
+                console.log('✅ Пароли исправлены:', updates);
             }
         } catch (error) {
             console.error('Ошибка инициализации:', error);
         }
     }
 
-    // Вход
     loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const enteredPassword = passwordInput.value.trim();
+        const enteredPassword = String(passwordInput.value).trim();
 
         try {
             const authDoc = await db.collection('settings').doc('auth').get();
-            
             if (!authDoc.exists) {
-                loginError.textContent = '❌ База не инициализирована. Подождите...';
+                loginError.textContent = '⏳ База не инициализирована. Повтори через 2 сек.';
                 loginError.classList.add('show');
+                await initPasswords();
                 return;
             }
-
             const data = authDoc.data();
-            let isValid = false;
+            const adminPw = String(data.adminPassword || '');
+            const userPw = String(data.userPassword || '');
 
-            if (currentRole === 'admin' && enteredPassword === data.adminPassword) {
-                isValid = true;
-            } else if (currentRole === 'user' && enteredPassword === data.userPassword) {
-                isValid = true;
-            }
+            let isValid = false;
+            if (currentRole === 'admin' && enteredPassword === adminPw) isValid = true;
+            else if (currentRole === 'user' && enteredPassword === userPw) isValid = true;
 
             if (isValid) {
                 sessionStorage.setItem('isLoggedIn', 'true');
@@ -1003,7 +1115,6 @@
         loginScreen.style.display = 'none';
         mainInterface.classList.add('active');
 
-        // Настройка UI по роли
         if (currentRole === 'admin') {
             userBadge.textContent = '👑 Администратор';
             userBadge.classList.add('admin');
@@ -1023,11 +1134,54 @@
         location.reload();
     }
 
+    // ===== Словарь типов предупреждений =====
+    const WARN_TYPES = {
+        none:     { icon: '🟢', label: 'Без замечаний', cellClass: '' },
+        warn:     { icon: '⚠️', label: 'Предупреждение', cellClass: 'cell-warn' },
+        critical: { icon: '🔴', label: 'Критично', cellClass: 'cell-critical' },
+        repair:   { icon: '🔧', label: 'Требует ремонта', cellClass: 'cell-repair' }
+    };
+
+    function formatComment(text, warnType) {
+        const t = WARN_TYPES[warnType] || WARN_TYPES.none;
+        if (!text || text.trim() === '') {
+            return warnType && warnType !== 'none'
+                ? `<td class="${t.cellClass}">${t.icon} ${t.label}</td>`
+                : '<td style="color:#a0aec0">—</td>';
+        }
+        const safeText = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `<td class="${t.cellClass}" style="max-width:180px;font-size:0.85rem;">${t.icon} ${safeText}</td>`;
+    }
+
+    // Универсальная инициализация чипов предупреждений
+    function setupWarnChips(container, store, textareaId) {
+        container.querySelectorAll('.warn-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                container.querySelectorAll('.warn-chip').forEach(c => {
+                    c.className = 'warn-chip';
+                });
+                const val = chip.dataset.warnVal;
+                chip.classList.add(`active-${val}`);
+                const key = container.dataset.warn; // e.g. "comment1" / "editComment1"
+                store[key] = val;
+                if (textareaId) {
+                    const ta = document.getElementById(textareaId);
+                    if (ta) {
+                        ta.className = '';
+                        if (val !== 'none') ta.classList.add(`area-${val}`);
+                    }
+                }
+            });
+        });
+    }
+
     function initApp() {
         const form = document.getElementById('checkForm');
         const logBody = document.getElementById('logBody');
         const emptyState = document.getElementById('emptyState');
         const formStatuses = { e1p1: null, e1p2: null, e2p1: null, e2p2: null };
+        const formWarns = { comment1: 'none', comment2: 'none' };
+        const editWarns = { editComment1: 'none', editComment2: 'none' };
 
         const now = new Date();
         now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
@@ -1043,6 +1197,16 @@
                     formStatuses[field] = btn.dataset.val;
                 });
             });
+        });
+
+        // Чипы в форме
+        document.querySelectorAll('.warn-chips').forEach(container => {
+            const key = container.dataset.warn;
+            if (key === 'comment1' || key === 'comment2') {
+                setupWarnChips(container, formWarns, key);
+            } else {
+                setupWarnChips(container, editWarns, key.replace('edit', 'edit'));
+            }
         });
 
         function formatStatus(s) {
@@ -1068,7 +1232,12 @@
             snapshot.forEach(doc => {
                 const log = doc.data();
                 const tr = document.createElement('tr');
-                
+
+                // Красная рамка строки, если есть критичное замечание
+                if (log.comment1Warn === 'critical' || log.comment2Warn === 'critical') {
+                    tr.classList.add('row-critical');
+                }
+
                 let actionsHtml = '';
                 if (currentRole === 'admin') {
                     actionsHtml = `
@@ -1086,8 +1255,8 @@
                     <td>${formatStatus(log.e1p2)}</td>
                     <td>${formatStatus(log.e2p1)}</td>
                     <td>${formatStatus(log.e2p2)}</td>
-                    <td style="max-width:160px;font-size:0.85rem;">${log.comment1 || '-'}</td>
-                    <td style="max-width:160px;font-size:0.85rem;">${log.comment2 || '-'}</td>
+                    ${formatComment(log.comment1, log.comment1Warn)}
+                    ${formatComment(log.comment2, log.comment2Warn)}
                     ${actionsHtml}
                 `;
                 logBody.appendChild(tr);
@@ -1116,12 +1285,27 @@
                     e2p2: formStatuses.e2p2,
                     comment1: document.getElementById('comment1').value.trim(),
                     comment2: document.getElementById('comment2').value.trim(),
+                    comment1Warn: formWarns.comment1,
+                    comment2Warn: formWarns.comment2,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
 
                 form.reset();
                 document.querySelectorAll('.status-btn').forEach(b => b.className = 'status-btn');
                 Object.keys(formStatuses).forEach(k => formStatuses[k] = null);
+                // Сброс чипов формы
+                document.querySelectorAll('.warn-chips').forEach(container => {
+                    const key = container.dataset.warn;
+                    if (key === 'comment1' || key === 'comment2') {
+                        formWarns[key] = 'none';
+                        container.querySelectorAll('.warn-chip').forEach(c => {
+                            c.className = 'warn-chip';
+                            if (c.dataset.warnVal === 'none') c.classList.add('active-none');
+                        });
+                        const ta = document.getElementById(key);
+                        if (ta) ta.className = '';
+                    }
+                });
                 const n = new Date(); n.setMinutes(n.getMinutes() - n.getTimezoneOffset());
                 document.getElementById('dateTime').value = n.toISOString().slice(0, 16);
                 alert('✅ Запись сохранена!');
@@ -1151,16 +1335,13 @@
                 alert('⛔ Только администратор может очищать журнал!');
                 return;
             }
-            const confirmText = '⚠️ ВНИМАНИЕ!\n\nВы действительно хотите УДАЛИТЬ ВСЕ записи из журнала?\n\nЭто действие нельзя отменить!';
-            if (confirm(confirmText)) {
+            if (confirm('⚠️ ВНИМАНИЕ!\n\nУдалить ВСЕ записи из журнала?\nЭто действие нельзя отменить!')) {
                 const secondConfirm = prompt('Для подтверждения введите: УДАЛИТЬ');
                 if (secondConfirm === 'УДАЛИТЬ') {
                     try {
                         const snapshot = await db.collection('securityLogs').get();
                         const batch = db.batch();
-                        snapshot.forEach(doc => {
-                            batch.delete(doc.ref);
-                        });
+                        snapshot.forEach(doc => batch.delete(doc.ref));
                         await batch.commit();
                         alert('✅ Журнал полностью очищен!');
                     } catch (error) {
@@ -1173,7 +1354,17 @@
             }
         };
 
-        // Редактирование
+        // Функция установки чипа в модалке
+        function setEditChip(key, val) {
+            const container = document.querySelector(`.warn-chips[data-warn="${key}"]`);
+            if (!container) return;
+            container.querySelectorAll('.warn-chip').forEach(c => {
+                c.className = 'warn-chip';
+                if (c.dataset.warnVal === val) c.classList.add(`active-${val}`);
+            });
+            editWarns[key] = val;
+        }
+
         window.openEditModal = async function(docId) {
             if (currentRole !== 'admin') {
                 alert('⛔ Только администратор может редактировать!');
@@ -1182,7 +1373,6 @@
             try {
                 const doc = await db.collection('securityLogs').doc(docId).get();
                 const data = doc.data();
-                
                 document.getElementById('editDocId').value = docId;
                 document.getElementById('editDateTime').value = data.dateTime;
                 document.getElementById('editInspector').value = data.inspector;
@@ -1192,7 +1382,8 @@
                 document.getElementById('editE2p2').value = data.e2p2;
                 document.getElementById('editComment1').value = data.comment1 || '';
                 document.getElementById('editComment2').value = data.comment2 || '';
-                
+                setEditChip('editComment1', data.comment1Warn || 'none');
+                setEditChip('editComment2', data.comment2Warn || 'none');
                 document.getElementById('editModal').classList.add('show');
             } catch (error) {
                 console.error('Ошибка загрузки:', error);
@@ -1207,7 +1398,6 @@
         document.getElementById('editForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const docId = document.getElementById('editDocId').value;
-            
             try {
                 await db.collection('securityLogs').doc(docId).update({
                     dateTime: document.getElementById('editDateTime').value,
@@ -1218,9 +1408,10 @@
                     e2p2: document.getElementById('editE2p2').value,
                     comment1: document.getElementById('editComment1').value.trim(),
                     comment2: document.getElementById('editComment2').value.trim(),
+                    comment1Warn: editWarns.editComment1,
+                    comment2Warn: editWarns.editComment2,
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                
                 closeEditModal();
                 alert('✅ Запись обновлена!');
             } catch (error) {
@@ -1229,11 +1420,8 @@
             }
         });
 
-        // Закрытие модалки по клику вне
         document.getElementById('editModal').addEventListener('click', (e) => {
-            if (e.target === document.getElementById('editModal')) {
-                closeEditModal();
-            }
+            if (e.target === document.getElementById('editModal')) closeEditModal();
         });
     }
 
