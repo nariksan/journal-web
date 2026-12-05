@@ -2,7 +2,15 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="Журнал проверки противокражных систем">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Security Journal">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <title>Журнал проверки противокражных систем</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -13,9 +21,39 @@
             min-height: 100vh;
             padding: 30px 20px;
             color: #2d3748;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .container { max-width: 1400px; margin: 0 auto; }
+
+        /* Кнопка установки */
+        .install-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(72, 187, 120, 0.4);
+            z-index: 1000;
+            display: none;
+            animation: slideUp 0.5s ease;
+            border: none;
+        }
+
+        .install-banner.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
 
         /* Экран входа */
         .login-screen {
@@ -313,11 +351,11 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .status-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        .status-btn:active {
+            transform: scale(0.95);
         }
 
         .status-btn.active-ok {
@@ -373,28 +411,22 @@
             align-items: center;
             gap: 10px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .action-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        .action-btn:active {
+            transform: scale(0.98);
         }
-
-        .action-btn:active { transform: translateY(0); }
 
         .btn-primary {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
         }
 
-        .btn-primary:hover { box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4); }
-
         .btn-print {
             background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
             color: white;
         }
-
-        .btn-print:hover { box-shadow: 0 8px 25px rgba(237, 137, 54, 0.4); }
 
         .btn-danger {
             background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
@@ -481,7 +513,7 @@
 
         @media print {
             body { background: white; padding: 0; }
-            .no-print { display: none !important; }
+            .no-print, .install-banner { display: none !important; }
             .print-header {
                 display: block;
                 text-align: center;
@@ -498,18 +530,55 @@
             .status-badge { border: 2px solid currentColor; box-shadow: none; }
         }
 
+        /* Мобильная адаптация */
         @media (max-width: 768px) {
-            header h1 { font-size: 1.8rem; }
-            .form-row { grid-template-columns: 1fr; }
-            .passages-grid { grid-template-columns: 1fr; }
+            body { padding: 15px 10px; }
+            
+            header h1 { font-size: 1.6rem; }
+            header p { font-size: 0.9rem; }
+            
+            .card { padding: 20px; }
+            .card-title { font-size: 1.4rem; }
+            
+            .form-row { grid-template-columns: 1fr; gap: 15px; }
+            .passages-grid { grid-template-columns: 1fr; gap: 15px; }
+            
+            .exit-block { padding: 20px; }
             .exit-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .exit-title { font-size: 1.3rem; }
+            .exit-location { font-size: 0.85rem; padding: 6px 14px; }
+            
             .status-buttons { grid-template-columns: 1fr; }
-            th, td { font-size: 0.8rem; padding: 8px 6px; }
-            .logout-btn { position: static; margin-top: 20px; }
+            .status-btn { padding: 12px; font-size: 0.9rem; }
+            
+            .btn-group { flex-direction: column; }
+            .action-btn { width: 100%; justify-content: center; }
+            
+            th, td { font-size: 0.75rem; padding: 8px 6px; }
+            
+            .logout-btn { 
+                position: static; 
+                margin-top: 15px;
+                width: 100%;
+            }
+            
+            .login-card { padding: 30px 20px; }
+            .login-icon { font-size: 3rem; }
+            .login-card h1 { font-size: 1.5rem; }
+        }
+
+        /* Очень маленькие экраны */
+        @media (max-width: 360px) {
+            .passage-card { padding: 15px; }
+            .passage-title { font-size: 1rem; }
+            .status-btn { font-size: 0.85rem; padding: 10px; }
         }
     </style>
 </head>
 <body>
+
+<!-- Кнопка установки -->
+<button class="install-banner" id="installBtn">📱 Установить приложение</button>
 
 <!-- Экран входа -->
 <div class="login-screen" id="loginScreen">
@@ -653,7 +722,38 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
 <script>
-    // 🔥 ТВОЙ КОНФИГ FIREBASE
+    // Регистрация Service Worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js')
+            .then(registration => {
+                console.log('Service Worker зарегистрирован:', registration);
+            })
+            .catch(error => {
+                console.log('Ошибка регистрации Service Worker:', error);
+            });
+    }
+
+    // Обработка установки PWA
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.classList.add('show');
+    });
+
+    installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            console.log(`Пользователь ${outcome} установку`);
+            deferredPrompt = null;
+            installBtn.classList.remove('show');
+        }
+    });
+
+    // Firebase конфиг
     const firebaseConfig = {
         apiKey: "AIzaSyAYJF9s50MKG0JyvuS5BWew-3TNJKISmeE",
         authDomain: "security-journal-50dd0.firebaseapp.com",
@@ -672,12 +772,10 @@
     const passwordInput = document.getElementById('passwordInput');
     const loginError = document.getElementById('loginError');
 
-    // Проверка сессии
     if (sessionStorage.getItem('isLoggedIn') === 'true') {
         showMainInterface();
     }
 
-    // Инициализация пароля в базе
     async function initPassword() {
         try {
             const passwordDoc = await db.collection('settings').doc('auth').get();
@@ -693,7 +791,6 @@
         }
     }
 
-    // Вход
     loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const enteredPassword = passwordInput.value.trim();
@@ -712,7 +809,7 @@
             }
         } catch (error) {
             console.error('Ошибка входа:', error);
-            alert('❌ Ошибка подключения к базе данных. Проверьте настройки Firestore.');
+            alert('❌ Ошибка подключения к базе данных');
         }
     });
 
@@ -727,7 +824,6 @@
         location.reload();
     }
 
-    // Основное приложение
     function initApp() {
         const form = document.getElementById('checkForm');
         const logBody = document.getElementById('logBody');
@@ -789,7 +885,7 @@
         }, error => {
             console.error('Ошибка загрузки:', error);
             if (error.code === 'permission-denied') {
-                alert('⚠️ Нет доступа к базе. Проверьте правила Firestore.');
+                alert('⚠️ Нет доступа к базе');
             }
         });
 
