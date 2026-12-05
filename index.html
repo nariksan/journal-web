@@ -26,7 +26,6 @@
 
         .container { max-width: 1400px; margin: 0 auto; }
 
-        /* Кнопка установки */
         .install-banner {
             position: fixed;
             bottom: 20px;
@@ -46,16 +45,13 @@
             border: none;
         }
 
-        .install-banner.show {
-            display: block;
-        }
+        .install-banner.show { display: block; }
 
         @keyframes slideUp {
             from { transform: translateX(-50%) translateY(100px); opacity: 0; }
             to { transform: translateX(-50%) translateY(0); opacity: 1; }
         }
 
-        /* Экран входа */
         .login-screen {
             display: flex;
             justify-content: center;
@@ -89,6 +85,30 @@
             color: #718096;
             margin-bottom: 30px;
             font-size: 1rem;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .role-btn.active {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
         }
 
         .login-form { display: flex; flex-direction: column; gap: 20px; }
@@ -151,7 +171,6 @@
             75% { transform: translateX(10px); }
         }
 
-        /* Основной интерфейс */
         .main-interface { display: none; }
         .main-interface.active { display: block; }
 
@@ -170,6 +189,23 @@
         }
 
         header p { font-size: 1.1rem; opacity: 0.95; }
+
+        .user-badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-badge.admin {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+        }
 
         .logout-btn {
             position: absolute;
@@ -354,9 +390,7 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        .status-btn:active {
-            transform: scale(0.95);
-        }
+        .status-btn:active { transform: scale(0.95); }
 
         .status-btn.active-ok {
             background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
@@ -414,9 +448,7 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        .action-btn:active {
-            transform: scale(0.98);
-        }
+        .action-btn:active { transform: scale(0.98); }
 
         .btn-primary {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -434,6 +466,20 @@
             padding: 8px 16px;
             font-size: 0.85rem;
             border-radius: 8px;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            border-radius: 8px;
+            margin-right: 5px;
+        }
+
+        .btn-clear {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+            color: white;
         }
 
         .table-header {
@@ -511,6 +557,65 @@
 
         .print-header { display: none; }
 
+        /* Модальное окно редактирования */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+        }
+
+        .modal h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #1a202c;
+        }
+
+        .modal .form-group {
+            margin-bottom: 15px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            min-width: 120px;
+        }
+
         @media print {
             body { background: white; padding: 0; }
             .no-print, .install-banner { display: none !important; }
@@ -530,44 +635,31 @@
             .status-badge { border: 2px solid currentColor; box-shadow: none; }
         }
 
-        /* Мобильная адаптация */
         @media (max-width: 768px) {
             body { padding: 15px 10px; }
-            
             header h1 { font-size: 1.6rem; }
             header p { font-size: 0.9rem; }
-            
             .card { padding: 20px; }
             .card-title { font-size: 1.4rem; }
-            
             .form-row { grid-template-columns: 1fr; gap: 15px; }
             .passages-grid { grid-template-columns: 1fr; gap: 15px; }
-            
             .exit-block { padding: 20px; }
             .exit-header { flex-direction: column; align-items: flex-start; gap: 10px; }
             .exit-title { font-size: 1.3rem; }
             .exit-location { font-size: 0.85rem; padding: 6px 14px; }
-            
             .status-buttons { grid-template-columns: 1fr; }
             .status-btn { padding: 12px; font-size: 0.9rem; }
-            
             .btn-group { flex-direction: column; }
             .action-btn { width: 100%; justify-content: center; }
-            
             th, td { font-size: 0.75rem; padding: 8px 6px; }
-            
-            .logout-btn { 
-                position: static; 
-                margin-top: 15px;
-                width: 100%;
-            }
-            
+            .logout-btn { position: static; margin-top: 15px; width: 100%; }
+            .user-badge { position: static; margin-bottom: 10px; display: inline-block; }
             .login-card { padding: 30px 20px; }
             .login-icon { font-size: 3rem; }
             .login-card h1 { font-size: 1.5rem; }
+            .modal { padding: 20px; }
         }
 
-        /* Очень маленькие экраны */
         @media (max-width: 360px) {
             .passage-card { padding: 15px; }
             .passage-title { font-size: 1rem; }
@@ -577,7 +669,6 @@
 </head>
 <body>
 
-<!-- Кнопка установки -->
 <button class="install-banner" id="installBtn">📱 Установить приложение</button>
 
 <!-- Экран входа -->
@@ -586,6 +677,12 @@
         <div class="login-icon">🛡️</div>
         <h1>Журнал проверки</h1>
         <p>Противокражные системы</p>
+        
+        <div class="role-selector">
+            <button type="button" class="role-btn active" data-role="user">👤 Охранник</button>
+            <button type="button" class="role-btn" data-role="admin">👑 Админ</button>
+        </div>
+
         <form class="login-form" id="loginForm">
             <input type="password" id="passwordInput" placeholder="Введите пароль" required autocomplete="current-password">
             <div class="login-error" id="loginError">❌ Неверный пароль!</div>
@@ -605,6 +702,7 @@
         <header class="no-print">
             <h1>🛡️ Журнал проверки противокражных систем</h1>
             <p>Выход 1 (Касса) — 2 прохода · Выход 2 (Витрина) — 2 прохода</p>
+            <div class="user-badge" id="userBadge">👤 Охранник</div>
             <button class="logout-btn" onclick="logout()">🚪 Выйти</button>
         </header>
 
@@ -690,8 +788,9 @@
         <div class="card">
             <div class="table-header">
                 <h2 class="card-title">📋 История проверок</h2>
-                <div class="no-print">
+                <div class="no-print" style="display: flex; gap: 10px; flex-wrap: wrap;">
                     <button class="action-btn btn-print" onclick="window.print()" style="padding: 12px 24px; font-size: 0.95rem;">🖨️ Печать</button>
+                    <button class="action-btn btn-clear admin-only" onclick="clearAllLogs()" style="padding: 12px 24px; font-size: 0.95rem; display: none;">🗑️ Очистить всё</button>
                 </div>
             </div>
             <div class="table-container">
@@ -706,7 +805,7 @@
                             <th>Вых2-Пр4</th>
                             <th>Комм. Вых1</th>
                             <th>Комм. Вых2</th>
-                            <th class="no-print">Действия</th>
+                            <th class="no-print admin-only" style="display: none;">Действия</th>
                         </tr>
                     </thead>
                     <tbody id="logBody"></tbody>
@@ -717,43 +816,94 @@
     </div>
 </div>
 
-<!-- Firebase SDK -->
+<!-- Модальное окно редактирования -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal">
+        <h2>✏️ Редактировать запись</h2>
+        <form id="editForm">
+            <input type="hidden" id="editDocId">
+            <div class="form-group">
+                <label>Дата и время</label>
+                <input type="datetime-local" id="editDateTime" required>
+            </div>
+            <div class="form-group">
+                <label>ФИО проверяющего</label>
+                <input type="text" id="editInspector" required>
+            </div>
+            <div class="form-group">
+                <label>Выход 1 - Проход 1</label>
+                <select id="editE1p1" style="padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem;">
+                    <option value="ok">✅ ОК</option>
+                    <option value="fail">❌ Сбой</option>
+                    <option value="warn">⚠️ Внимание</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Выход 1 - Проход 2</label>
+                <select id="editE1p2" style="padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem;">
+                    <option value="ok">✅ ОК</option>
+                    <option value="fail">❌ Сбой</option>
+                    <option value="warn">⚠️ Внимание</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Выход 2 - Проход 3</label>
+                <select id="editE2p1" style="padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem;">
+                    <option value="ok">✅ ОК</option>
+                    <option value="fail">❌ Сбой</option>
+                    <option value="warn">⚠️ Внимание</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Выход 2 - Проход 4</label>
+                <select id="editE2p2" style="padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem;">
+                    <option value="ok">✅ ОК</option>
+                    <option value="fail">❌ Сбой</option>
+                    <option value="warn">⚠️ Внимание</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Комментарий Выход 1</label>
+                <textarea id="editComment1" style="padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; min-height: 60px;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Комментарий Выход 2</label>
+                <textarea id="editComment2" style="padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; min-height: 60px;"></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="action-btn btn-primary">💾 Сохранить</button>
+                <button type="button" class="action-btn" style="background: #e2e8f0; color: #4a5568;" onclick="closeEditModal()">Отмена</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
 <script>
-    // Регистрация Service Worker
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./service-worker.js')
-            .then(registration => {
-                console.log('Service Worker зарегистрирован:', registration);
-            })
-            .catch(error => {
-                console.log('Ошибка регистрации Service Worker:', error);
-            });
+            .then(reg => console.log('SW registered:', reg))
+            .catch(err => console.log('SW error:', err));
     }
 
-    // Обработка установки PWA
     let deferredPrompt;
     const installBtn = document.getElementById('installBtn');
-
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
         installBtn.classList.add('show');
     });
-
     installBtn.addEventListener('click', async () => {
         if (deferredPrompt) {
             deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            console.log(`Пользователь ${outcome} установку`);
+            await deferredPrompt.userChoice;
             deferredPrompt = null;
             installBtn.classList.remove('show');
         }
     });
 
-    // Firebase конфиг
     const firebaseConfig = {
         apiKey: "AIzaSyAYJF9s50MKG0JyvuS5BWew-3TNJKISmeE",
         authDomain: "security-journal-50dd0.firebaseapp.com",
@@ -771,38 +921,74 @@
     const loginForm = document.getElementById('loginForm');
     const passwordInput = document.getElementById('passwordInput');
     const loginError = document.getElementById('loginError');
+    const userBadge = document.getElementById('userBadge');
 
+    let currentRole = 'user';
+
+    // Переключение роли
+    document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentRole = btn.dataset.role;
+            passwordInput.value = '';
+            loginError.classList.remove('show');
+        });
+    });
+
+    // Восстановление сессии
     if (sessionStorage.getItem('isLoggedIn') === 'true') {
+        currentRole = sessionStorage.getItem('userRole') || 'user';
         showMainInterface();
     }
 
-    async function initPassword() {
+    // Инициализация паролей в базе
+    async function initPasswords() {
         try {
-            const passwordDoc = await db.collection('settings').doc('auth').get();
-            if (!passwordDoc.exists) {
+            const authDoc = await db.collection('settings').doc('auth').get();
+            if (!authDoc.exists) {
                 await db.collection('settings').doc('auth').set({
-                    password: '001',
+                    adminPassword: '65',
+                    userPassword: '001',
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                console.log('✅ Пароль по умолчанию создан: 001');
+                console.log('✅ Пароли созданы: админ=65, пользователь=001');
             }
         } catch (error) {
-            console.error('Ошибка инициализации пароля:', error);
+            console.error('Ошибка инициализации:', error);
         }
     }
 
+    // Вход
     loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const enteredPassword = passwordInput.value.trim();
 
         try {
-            const passwordDoc = await db.collection('settings').doc('auth').get();
+            const authDoc = await db.collection('settings').doc('auth').get();
             
-            if (passwordDoc.exists && passwordDoc.data().password === enteredPassword) {
+            if (!authDoc.exists) {
+                loginError.textContent = '❌ База не инициализирована. Подождите...';
+                loginError.classList.add('show');
+                return;
+            }
+
+            const data = authDoc.data();
+            let isValid = false;
+
+            if (currentRole === 'admin' && enteredPassword === data.adminPassword) {
+                isValid = true;
+            } else if (currentRole === 'user' && enteredPassword === data.userPassword) {
+                isValid = true;
+            }
+
+            if (isValid) {
                 sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('userRole', currentRole);
                 loginError.classList.remove('show');
                 showMainInterface();
             } else {
+                loginError.textContent = currentRole === 'admin' ? '❌ Неверный пароль админа!' : '❌ Неверный пароль!';
                 loginError.classList.add('show');
                 passwordInput.value = '';
                 setTimeout(() => loginError.classList.remove('show'), 3000);
@@ -816,11 +1002,24 @@
     function showMainInterface() {
         loginScreen.style.display = 'none';
         mainInterface.classList.add('active');
+
+        // Настройка UI по роли
+        if (currentRole === 'admin') {
+            userBadge.textContent = '👑 Администратор';
+            userBadge.classList.add('admin');
+            document.querySelectorAll('.admin-only').forEach(el => el.style.display = '');
+        } else {
+            userBadge.textContent = '👤 Охранник';
+            userBadge.classList.remove('admin');
+            document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'none');
+        }
+
         initApp();
     }
 
     function logout() {
         sessionStorage.removeItem('isLoggedIn');
+        sessionStorage.removeItem('userRole');
         location.reload();
     }
 
@@ -869,6 +1068,17 @@
             snapshot.forEach(doc => {
                 const log = doc.data();
                 const tr = document.createElement('tr');
+                
+                let actionsHtml = '';
+                if (currentRole === 'admin') {
+                    actionsHtml = `
+                        <td class="no-print admin-only">
+                            <button class="action-btn btn-edit" onclick="openEditModal('${doc.id}')">✏️</button>
+                            <button class="action-btn btn-danger" onclick="deleteLog('${doc.id}')">✕</button>
+                        </td>
+                    `;
+                }
+
                 tr.innerHTML = `
                     <td>${new Date(log.dateTime).toLocaleString('ru-RU')}</td>
                     <td><strong>${log.inspector}</strong></td>
@@ -878,7 +1088,7 @@
                     <td>${formatStatus(log.e2p2)}</td>
                     <td style="max-width:160px;font-size:0.85rem;">${log.comment1 || '-'}</td>
                     <td style="max-width:160px;font-size:0.85rem;">${log.comment2 || '-'}</td>
-                    <td class="no-print"><button class="action-btn btn-danger" onclick="deleteLog('${doc.id}')">✕ Удалить</button></td>
+                    ${actionsHtml}
                 `;
                 logBody.appendChild(tr);
             });
@@ -914,7 +1124,7 @@
                 Object.keys(formStatuses).forEach(k => formStatuses[k] = null);
                 const n = new Date(); n.setMinutes(n.getMinutes() - n.getTimezoneOffset());
                 document.getElementById('dateTime').value = n.toISOString().slice(0, 16);
-                alert('✅ Запись сохранена в облако!');
+                alert('✅ Запись сохранена!');
             } catch (error) {
                 console.error('Ошибка:', error);
                 alert('❌ Ошибка сохранения: ' + error.message);
@@ -922,7 +1132,11 @@
         });
 
         window.deleteLog = async function(id) {
-            if (confirm('Удалить запись?')) {
+            if (currentRole !== 'admin') {
+                alert('⛔ Только администратор может удалять записи!');
+                return;
+            }
+            if (confirm('Удалить эту запись?')) {
                 try {
                     await db.collection('securityLogs').doc(id).delete();
                 } catch (error) {
@@ -931,9 +1145,99 @@
                 }
             }
         };
+
+        window.clearAllLogs = async function() {
+            if (currentRole !== 'admin') {
+                alert('⛔ Только администратор может очищать журнал!');
+                return;
+            }
+            const confirmText = '⚠️ ВНИМАНИЕ!\n\nВы действительно хотите УДАЛИТЬ ВСЕ записи из журнала?\n\nЭто действие нельзя отменить!';
+            if (confirm(confirmText)) {
+                const secondConfirm = prompt('Для подтверждения введите: УДАЛИТЬ');
+                if (secondConfirm === 'УДАЛИТЬ') {
+                    try {
+                        const snapshot = await db.collection('securityLogs').get();
+                        const batch = db.batch();
+                        snapshot.forEach(doc => {
+                            batch.delete(doc.ref);
+                        });
+                        await batch.commit();
+                        alert('✅ Журнал полностью очищен!');
+                    } catch (error) {
+                        console.error('Ошибка очистки:', error);
+                        alert('❌ Ошибка очистки: ' + error.message);
+                    }
+                } else {
+                    alert('Операция отменена');
+                }
+            }
+        };
+
+        // Редактирование
+        window.openEditModal = async function(docId) {
+            if (currentRole !== 'admin') {
+                alert('⛔ Только администратор может редактировать!');
+                return;
+            }
+            try {
+                const doc = await db.collection('securityLogs').doc(docId).get();
+                const data = doc.data();
+                
+                document.getElementById('editDocId').value = docId;
+                document.getElementById('editDateTime').value = data.dateTime;
+                document.getElementById('editInspector').value = data.inspector;
+                document.getElementById('editE1p1').value = data.e1p1;
+                document.getElementById('editE1p2').value = data.e1p2;
+                document.getElementById('editE2p1').value = data.e2p1;
+                document.getElementById('editE2p2').value = data.e2p2;
+                document.getElementById('editComment1').value = data.comment1 || '';
+                document.getElementById('editComment2').value = data.comment2 || '';
+                
+                document.getElementById('editModal').classList.add('show');
+            } catch (error) {
+                console.error('Ошибка загрузки:', error);
+                alert('❌ Ошибка загрузки записи');
+            }
+        };
+
+        window.closeEditModal = function() {
+            document.getElementById('editModal').classList.remove('show');
+        };
+
+        document.getElementById('editForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const docId = document.getElementById('editDocId').value;
+            
+            try {
+                await db.collection('securityLogs').doc(docId).update({
+                    dateTime: document.getElementById('editDateTime').value,
+                    inspector: document.getElementById('editInspector').value.trim(),
+                    e1p1: document.getElementById('editE1p1').value,
+                    e1p2: document.getElementById('editE1p2').value,
+                    e2p1: document.getElementById('editE2p1').value,
+                    e2p2: document.getElementById('editE2p2').value,
+                    comment1: document.getElementById('editComment1').value.trim(),
+                    comment2: document.getElementById('editComment2').value.trim(),
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                
+                closeEditModal();
+                alert('✅ Запись обновлена!');
+            } catch (error) {
+                console.error('Ошибка обновления:', error);
+                alert('❌ Ошибка обновления: ' + error.message);
+            }
+        });
+
+        // Закрытие модалки по клику вне
+        document.getElementById('editModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('editModal')) {
+                closeEditModal();
+            }
+        });
     }
 
-    initPassword();
+    initPasswords();
 </script>
 
 </body>
